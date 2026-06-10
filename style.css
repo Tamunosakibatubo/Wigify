@@ -1,0 +1,477 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Jost:wght@300;400;500&display=swap');
+
+/* ─── Tokens ─────────────────────────────────────────────── */
+:root {
+  --obsidian:    #0D0A07;
+  --charcoal:    #1E1A14;
+  --ivory:       #F7F0E3;
+  --champagne:   #E8D5A3;
+  --gold:        #C9952A;
+  --gold-light:  #E2B84A;
+  --muted:       #9A9080;
+  --card-bg:     #141008;
+
+  --display:     'Cormorant Garamond', Georgia, serif;
+  --body:        'Jost', system-ui, sans-serif;
+
+  --radius-pill: 100px;
+  --radius-card: 16px;
+  --transition:  0.25s ease;
+}
+
+/* ─── Reset ──────────────────────────────────────────────── */
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(ivory--);
+  color: var(--obsidian);
+  font-family: var(--body);
+  font-weight: 300;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+/* ─── Navbar ─────────────────────────────────────────────── */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 68px;
+  padding: 0 48px;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background-color: rgba(247, 240, 227, 0.92);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(201, 149, 42, 0.2);
+}
+
+.logo {
+  font-family: var(--display);
+  font-size: 26px;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  color: var(--obsidian);
+}
+
+.navbar a {
+  font-size: 13px;
+  font-weight: 400;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--charcoal);
+  padding: 8px 18px;
+  transition: color var(--transition);
+}
+
+.navbar a:hover {
+  color: var(--gold);
+}
+
+/* ─── Hero ───────────────────────────────────────────────── */
+.hero {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 92vh;
+  padding: 80px 80px 80px 72px;
+  gap: 40px;
+  overflow: hidden;
+}
+
+.herotxt {
+  flex: 1;
+  max-width: 560px;
+  animation: slideRight 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.lilherotxt {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 20px;
+  padding: 0;
+}
+
+/* Gold hairline rule — the signature element */
+.lilherotxt::before {
+  content: '';
+  display: inline-block;
+  width: 32px;
+  height: 1px;
+  background: var(--gold);
+  vertical-align: middle;
+  margin-right: 10px;
+}
+
+#bigherotext {
+  font-family: var(--display);
+  font-size: clamp(48px, 6vw, 76px);
+  font-weight: 300;
+  line-height: 1.08;
+  letter-spacing: -0.01em;
+  color: var(--obsidian);
+}
+
+.goldherotext {
+  font-family: var(--display);
+  font-size: clamp(52px, 7vw, 88px);
+  font-weight: 400;
+  font-style: italic;
+  color: var(--gold);
+  display: block;
+  line-height: 1.0;
+  letter-spacing: -0.01em;
+}
+
+.herotext {
+  margin-top: 24px;
+  margin-bottom: 8px;
+}
+
+#paragraph {
+  font-size: 15px;
+  color: #5a5248;
+  line-height: 1.75;
+  max-width: 440px;
+  margin-bottom: 36px;
+}
+
+.hero-img {
+  flex: 1;
+  display: flex;
+  justify-content: flex-end;
+  animation: slideIn 1s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.hero-img img {
+  margin-right: 0;
+  max-height: 580px;
+  width: auto;
+  object-fit: cover;
+  border-radius: var(--radius-card);
+}
+
+/* ─── Buttons ────────────────────────────────────────────── */
+.book-btn {
+  display: inline-block;
+  background-color: var(--obsidian);
+  color: var(--ivory);
+  font-family: var(--body);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  padding: 14px 32px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--obsidian);
+  cursor: pointer;
+  transition: background-color var(--transition), color var(--transition), border-color var(--transition);
+  margin-right: 12px;
+}
+
+.book-btn:hover {
+  background-color: var(--gold);
+  border-color: var(--gold);
+  color: var(--obsidian);
+  font-size: 12px; /* override the original font-size: larger */
+}
+
+.whatsapp-btn {
+  display: inline-block;
+  background-color: transparent;
+  color: var(--obsidian);
+  font-family: var(--body);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  padding: 14px 32px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--obsidian);
+  cursor: pointer;
+  transition: background-color var(--transition), color var(--transition);
+}
+
+.whatsapp-btn:hover {
+  background-color: var(--obsidian);
+  color: var(--ivory);
+  font-size: 12px;
+  border-color: var(--obsidian);
+}
+
+/* ─── Services ───────────────────────────────────────────── */
+.Services {
+  background-color: #0D0A07;
+  padding: 96px 72px;
+}
+
+.section-label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  justify-content: center;
+  margin-bottom: 12px;
+}
+
+.section-label::before,
+.section-label::after {
+  content: '';
+  flex: 1;
+  max-width: 60px;
+  height: 1px;
+  background: var(--gold);
+  opacity: 0.5;
+}
+
+.section-title {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--gold);
+  text-align: center;
+  padding: 0;
+  margin: 0;
+}
+
+#service-subtitle {
+  font-family: var(--display);
+  font-size: clamp(32px, 4vw, 52px);
+  font-weight: 300;
+  color: var(--ivory);
+  text-align: center;
+  margin: 12px 0 56px;
+  padding: 0;
+  line-height: 1.2;
+}
+
+.section-subtitle {
+  font-family: var(--display);
+  font-size: clamp(32px, 4vw, 52px);
+  font-weight: 300;
+  color: var(--obsidian);
+  text-align: center;
+  margin: 12px 0 56px;
+  padding: 0;
+  line-height: 1.2;
+}
+
+.section-service {
+  display: flex;
+  gap: 24px;
+  align-items: stretch;
+  height: auto;
+  margin-top: 0;
+}
+
+.Service-card {
+  flex: 1;
+  background-color: var(--card-bg);
+  border: 1px solid rgba(201, 149, 42, 0.18);
+  border-radius: var(--radius-card);
+  padding: 40px 28px 32px;
+  text-align: center;
+  transition: border-color var(--transition), transform var(--transition);
+  cursor: default;
+}
+
+.Service-card:hover {
+  border-color: var(--gold);
+  transform: translateY(-4px);
+}
+
+.icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--gold) 0%, var(--champagne) 100%);
+  margin: 0 auto 20px;
+  font-size: 20px;
+}
+
+.service-card-title {
+  font-family: var(--display);
+  font-size: 22px;
+  font-weight: 400;
+  color: var(--ivory);
+  margin-bottom: 10px;
+  letter-spacing: 0.02em;
+}
+
+.service-card-price {
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  color: var(--gold);
+  margin-bottom: 14px;
+}
+
+.service-card-details {
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.7;
+}
+
+/* ─── Reviews ────────────────────────────────────────────── */
+.reviews {
+  background-color: #F2EBD9;
+  padding: 96px 72px;
+  height: auto;
+}
+
+.review-container {
+  display: flex;
+  gap: 24px;
+  align-items: stretch;
+  height: auto;
+  margin-top: 0;
+}
+
+.review-box {
+  flex: 1;
+  background-color: var(--ivory);
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  border-radius: var(--radius-card);
+  padding: 32px 28px;
+  transition: box-shadow var(--transition), transform var(--transition);
+}
+
+.review-box:hover {
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.08);
+  transform: translateY(-3px);
+}
+
+/* ─── Second-to-last section ─────────────────────────────── */
+.secondtolast-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 96px 72px;
+  min-height: 60vh;
+  text-align: center;
+}
+
+.last-paragraph {
+  font-size: 15px;
+  color: #5a5248;
+  max-width: 480px;
+  margin: 0 auto 32px;
+  line-height: 1.75;
+}
+
+#last-btn {
+  text-align: center;
+}
+
+/* ─── Last / Footer section ──────────────────────────────── */
+.last-section {
+  display: flex;
+  gap: 48px;
+  padding: 80px 72px;
+  background-color: var(--obsidian);
+  align-items: flex-start;
+  justify-content: space-between;
+  min-height: auto;
+  height: auto;
+}
+
+.final-heading {
+  font-family: var(--display);
+  font-size: 22px;
+  font-weight: 400;
+  font-style: italic;
+  color: var(--gold);
+  margin-bottom: 20px;
+  letter-spacing: 0.02em;
+}
+
+.list {
+  list-style: none;
+  padding: 0;
+}
+
+.list li {
+  font-size: 13px;
+  font-weight: 300;
+  color: rgba(247, 240, 227, 0.65);
+  letter-spacing: 0.04em;
+  margin-bottom: 10px;
+  line-height: 1.6;
+}
+
+.list li::before {
+  content: '—';
+  color: var(--gold);
+  margin-right: 8px;
+  opacity: 0.6;
+}
+
+/* ─── Animations ─────────────────────────────────────────── */
+@keyframes slideIn {
+  from { opacity: 0; transform: translateX(48px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes slideRight {
+  from { opacity: 0; transform: translateX(-48px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ─── Responsive ─────────────────────────────────────────── */
+@media (max-width: 900px) {
+  .navbar { padding: 0 24px; }
+
+  .hero {
+    flex-direction: column-reverse;
+    padding: 48px 24px 64px;
+    min-height: auto;
+    text-align: center;
+  }
+  .lilherotxt::before { display: none; }
+  #paragraph { margin: 0 auto 32px; }
+  .hero-img { justify-content: center; }
+  .hero-img img { max-height: 340px; border-radius: var(--radius-card); }
+
+  .Services,
+  .reviews,
+  .secondtolast-section,
+  .last-section { padding: 64px 24px; }
+
+  .section-service,
+  .review-container { flex-direction: column; }
+
+  .last-section { flex-direction: column; gap: 40px; }
+}

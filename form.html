@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="form.css">
+</head>
+<body>
+    <div class="container">
+        <input type="text" placeholder="Your Name" id="name" class="input">
+        <input type="text" placeholder="Phone Number" id="phone" class="input"> <!-- ✅ id fixed -->
+
+        <select id="service" class="service">
+            <option value="Wig Revamp">Wig Revamp</option>     <!-- ✅ value fixed -->
+            <option value="Wig Coloring">Wig Coloring</option>
+            <option value="Wig Making">Wig Making</option>
+        </select>
+
+        <input type="time" id="time" class="time">
+        <input type="date" id="date" class="date">
+        <textarea id="textarea" rows="4" class="textarea"></textarea>
+
+        <button type="button" onclick="bookNow()">Book Now</button> <!-- ✅ case fixed -->
+    </div> <!-- ✅ moved outside script -->
+    <script src="app.js"></script> <!-- ✅ moved outside container -->
+</body>
+</html>
